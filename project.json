@@ -1,0 +1,24 @@
+{
+  "overview": "Consulting and Designs Global Business Portal - AI Technology Driven is a global platform connecting business opportunity providers with seekers across 150+ countries. Features a working admin panel with session-based login, platform stats, opportunity management, and a new image gallery section.",
+  "features": [
+    "Admin panel with session-based login (rebuilt from scratch)",
+    "Platform stats dashboard (opportunities, seekers, interests)",
+    "Opportunity management with deactivate/reactivate controls",
+    "Image gallery section with upload and delete via object-storage",
+    "Provider/Seeker registration and opportunity browsing",
+    "Blue and gold corporate theme with logo branding",
+    "Contact Us page with business details",
+    "101 Countries trust badge on hero section"
+  ],
+  "category": "productivity",
+  "tags": [
+    "business",
+    "portal",
+    "admin",
+    "gallery",
+    "global",
+    "opportunities",
+    "corporate"
+  ],
+  "last_updated": "2026-04-07T17:54:57.136Z"
+}

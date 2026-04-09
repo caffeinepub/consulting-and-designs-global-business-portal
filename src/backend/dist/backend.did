@@ -1,0 +1,124 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   name: text;
+   role: text;
+ };
+type SeekerProfile = 
+ record {
+   bio: text;
+   companyName: text;
+   country: text;
+   industries: text;
+   investmentCapacity: nat;
+   seekerId: principal;
+   website: text;
+ };
+type OpportunityWithId = 
+ record {
+   id: nat;
+   opportunity: Opportunity;
+ };
+type Opportunity = 
+ record {
+   contactEmail: text;
+   country: text;
+   createdAt: int;
+   description: text;
+   industry: text;
+   investmentRangeMax: nat;
+   investmentRangeMin: nat;
+   opportunityType: text;
+   providerId: principal;
+   status: text;
+   title: text;
+ };
+type InterestRequest = 
+ record {
+   createdAt: int;
+   message: text;
+   opportunityId: nat;
+   seekerId: principal;
+ };
+type GalleryImage = 
+ record {
+   "blob": ExternalBlob;
+   fileName: text;
+   id: text;
+   uploadedAt: int;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addGalleryImage: ("blob": ExternalBlob, fileName: text) -> (text);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createOpportunity: (title: text, description: text, industry: text,
+   opportunityType: text, country: text, investmentRangeMin: nat,
+   investmentRangeMax: nat, contactEmail: text) -> (nat);
+  createOrUpdateSeekerProfile: (profile: SeekerProfile) -> ();
+  deactivateOpportunity: (id: nat) -> ();
+  deleteGalleryImage: (id: text) -> (bool);
+  deleteOpportunity: (id: nat) -> ();
+  expressInterest: (opportunityId: nat, message: text) -> (nat);
+  getAllActiveOpportunities: () -> (vec Opportunity) query;
+  getAllGalleryImages: () -> (vec GalleryImage) query;
+  getAllOpportunities: () -> (vec Opportunity) query;
+  getAllOpportunitiesByProvider: (providerId: principal) ->
+   (vec Opportunity) query;
+  getAllUsers: () -> (vec principal) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getInterestsForOpportunity: (opportunityId: nat) ->
+   (vec InterestRequest) query;
+  getOpportunity: (id: nat) -> (Opportunity) query;
+  getPlatformStats: () ->
+   (record {
+      activeOpportunities: nat;
+      totalInterests: nat;
+      totalOpportunities: nat;
+      totalSeekers: nat;
+    }) query;
+  getPublicAllOpportunities: () -> (vec Opportunity) query;
+  getPublicAllOpportunitiesWithIds: () -> (vec OpportunityWithId) query;
+  getPublicPlatformStats: () ->
+   (record {
+      activeOpportunities: nat;
+      totalInterests: nat;
+      totalOpportunities: nat;
+      totalSeekers: nat;
+    }) query;
+  getSeekerProfile: (seekerId: principal) -> (opt SeekerProfile) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  reactivateOpportunity: (id: nat) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  searchOpportunitiesByIndustry: (industry: text) -> (vec Opportunity) query;
+  updateOpportunity: (id: nat, opportunityUpdate: Opportunity) -> ();
+}
